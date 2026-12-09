@@ -1,0 +1,101 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_radio_room_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_figure.png" id="2_fig"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="3_room"]
+[ext_resource type="Script" path="res://scripts/lighting.gd" id="4_light"]
+[ext_resource type="Script" path="res://scripts/hotspot.gd" id="5_hot"]
+[ext_resource type="Script" path="res://scripts/room_gate.gd" id="6_gate"]
+[ext_resource type="Script" path="res://scripts/shadow_figure.gd" id="7_fig"]
+[ext_resource type="Script" path="res://scripts/radio_tuner.gd" id="8_radio"]
+[ext_resource type="Script" path="res://scripts/code_lock.gd" id="9_lock"]
+[ext_resource type="Script" path="res://scripts/hide_spot.gd" id="10_hide"]
+
+[sub_resource type="RectangleShape2D" id="Shape_door"]
+size = Vector2(240, 440)
+
+[sub_resource type="RectangleShape2D" id="Shape_radio"]
+size = Vector2(220, 150)
+
+[sub_resource type="RectangleShape2D" id="Shape_antenna"]
+size = Vector2(140, 260)
+
+[sub_resource type="RectangleShape2D" id="Shape_locker"]
+size = Vector2(180, 440)
+
+[sub_resource type="RectangleShape2D" id="Shape_hide"]
+size = Vector2(360, 140)
+
+[node name="RadioRoom" type="Node2D"]
+script = ExtResource("3_room")
+intro_message = "Радиорубка под самой крышей. Пахнет горячей пылью и озоном. На столе глухо гудит старый ламповый приёмник."
+vignette_strength = 0.9
+vignette_inner = 0.28
+vignette_outer = 0.78
+
+[node name="Dark" type="CanvasModulate" parent="."]
+script = ExtResource("4_light")
+base = 0.85
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="ShadowFigure" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(640, 360)
+texture = ExtResource("2_fig")
+script = ExtResource("7_fig")
+
+[node name="Door" type="Area2D" parent="."]
+position = Vector2(175, 480)
+script = ExtResource("6_gate")
+display_name = "Дверь на чердак"
+target_scene = "res://scenes/rooms/attic.tscn"
+open_text = "Вы вышли из радиорубки обратно на чердак."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+shape = SubResource("Shape_door")
+
+[node name="Radio" type="Area2D" parent="."]
+position = Vector2(595, 500)
+script = ExtResource("8_radio")
+display_name = "Радиоприёмник"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Radio"]
+shape = SubResource("Shape_radio")
+
+[node name="Antenna" type="Area2D" parent="."]
+position = Vector2(885, 290)
+script = ExtResource("5_hot")
+display_name = "Спираль антенны"
+look_text = "Медная спираль уходит под конёк крыши. На бирке: «Четыре волны — от меньшей к большей: 19, 74, 89, 101»."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Antenna"]
+shape = SubResource("Shape_antenna")
+
+[node name="Locker" type="Area2D" parent="."]
+position = Vector2(1140, 480)
+script = ExtResource("9_lock")
+display_name = "Железный шкафчик"
+title = "Замок шкафчика"
+code = "816"
+hint = "настройте радиоприёмник (19 -> 74 -> 89 -> 101) — шёпот в эфире назовёт три цифры: 816."
+puzzle_id = "radio_locker"
+requires_flag = "radio_tuned"
+requires_flag_text = "На замке три диска без единой метки. Сначала стоит послушать, что шепчет радио."
+success_flag = "radio_locker_open"
+success_item = "tri_key_2"
+success_text = "Шкафчик открылся. На крючке висел Железный ключ II (от сундука с тремя замками)."
+opened_text = "Железный шкафчик пуст."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Locker"]
+shape = SubResource("Shape_locker")
+
+[node name="HideSpot" type="Area2D" parent="."]
+position = Vector2(595, 650)
+script = ExtResource("10_hide")
+display_name = "Под радиостолом"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot"]
+shape = SubResource("Shape_hide")

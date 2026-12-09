@@ -1,0 +1,142 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_attic_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_figure.png" id="2_fig"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="3_room"]
+[ext_resource type="Script" path="res://scripts/lighting.gd" id="4_light"]
+[ext_resource type="Script" path="res://scripts/hotspot.gd" id="5_hot"]
+[ext_resource type="Script" path="res://scripts/room_gate.gd" id="6_gate"]
+[ext_resource type="Script" path="res://scripts/shadow_figure.gd" id="7_fig"]
+[ext_resource type="Script" path="res://scripts/trunk.gd" id="8_trunk"]
+
+[ext_resource type="Script" path="res://scripts/hide_spot.gd" id="20_hide"]
+
+[sub_resource type="RectangleShape2D" id="Shape_trunk"]
+size = Vector2(245, 245)
+
+[sub_resource type="RectangleShape2D" id="Shape_window"]
+size = Vector2(165, 190)
+
+[sub_resource type="RectangleShape2D" id="Shape_drapes"]
+size = Vector2(190, 340)
+
+[sub_resource type="RectangleShape2D" id="Shape_picture"]
+size = Vector2(165, 105)
+
+[sub_resource type="RectangleShape2D" id="Shape_crates"]
+size = Vector2(130, 150)
+
+[sub_resource type="RectangleShape2D" id="Shape_bulb"]
+size = Vector2(80, 135)
+
+[sub_resource type="RectangleShape2D" id="Shape_down"]
+size = Vector2(240, 110)
+
+
+[sub_resource type="RectangleShape2D" id="Shape_hide"]
+size = Vector2(200, 180)
+
+[sub_resource type="RectangleShape2D" id="Shape_radiodoor"]
+size = Vector2(150, 260)
+
+[node name="Attic" type="Node2D"]
+script = ExtResource("3_room")
+intro_message = "Чердак. Балки нависают низко, всё затянуто пылью и паутиной. В углах что-то накрыто простынями."
+vignette_strength = 0.9
+vignette_inner = 0.28
+vignette_outer = 0.78
+
+[node name="Dark" type="CanvasModulate" parent="."]
+script = ExtResource("4_light")
+base = 0.8
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="ShadowFigure" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(640, 360)
+texture = ExtResource("2_fig")
+script = ExtResource("7_fig")
+
+[node name="Trunk" type="Area2D" parent="."]
+position = Vector2(390, 490)
+script = ExtResource("8_trunk")
+display_name = "Старый сундук"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trunk"]
+shape = SubResource("Shape_trunk")
+
+[node name="Window" type="Area2D" parent="."]
+position = Vector2(618, 144)
+script = ExtResource("5_hot")
+display_name = "Круглое окно"
+look_text = "За стеклом — чёрные ветви и бледный диск луны. Рама заколочена изнутри."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Window"]
+shape = SubResource("Shape_window")
+
+[node name="Drapes" type="Area2D" parent="."]
+position = Vector2(130, 330)
+script = ExtResource("5_hot")
+display_name = "Простыни"
+look_text = "Под простынями угадываются очертания мебели. Одна из них — слишком уж похожа на человека."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Drapes"]
+shape = SubResource("Shape_drapes")
+
+[node name="LeaningPicture" type="Area2D" parent="."]
+position = Vector2(1090, 310)
+script = ExtResource("5_hot")
+display_name = "Рама у стены"
+look_text = "Пустая рама без холста. Внутри неё — только пыль и ваш силуэт."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeaningPicture"]
+shape = SubResource("Shape_picture")
+
+[node name="CratesRight" type="Area2D" parent="."]
+position = Vector2(1160, 500)
+script = ExtResource("5_hot")
+display_name = "Ящик"
+look_text = "Ящик доверху набит старыми детскими вещами. Все они кому-то малы."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CratesRight"]
+shape = SubResource("Shape_crates")
+
+[node name="Bulb" type="Area2D" parent="."]
+position = Vector2(840, 140)
+script = ExtResource("5_hot")
+display_name = "Лампочка"
+look_text = "Голая лампочка на проводе. Она мигает в такт вашим шагам."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bulb"]
+shape = SubResource("Shape_bulb")
+
+[node name="Down" type="Area2D" parent="."]
+position = Vector2(620, 660)
+script = ExtResource("6_gate")
+display_name = "Люк вниз"
+target_scene = "res://scenes/rooms/corridor.tscn"
+open_text = "Вы спустились по шаткой лестнице обратно в коридор."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Down"]
+shape = SubResource("Shape_down")
+
+[node name="HideSpot" type="Area2D" parent="."]
+position = Vector2(128, 470)
+script = ExtResource("20_hide")
+display_name = "За простынями"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot"]
+shape = SubResource("Shape_hide")
+
+[node name="RadioDoor" type="Area2D" parent="."]
+position = Vector2(965, 360)
+script = ExtResource("6_gate")
+display_name = "Дверца в радиорубку"
+target_scene = "res://scenes/rooms/radio_room.tscn"
+open_text = "Вы пригнулись и вошли в узкую радиорубку под скатом крыши."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RadioDoor"]
+shape = SubResource("Shape_radiodoor")

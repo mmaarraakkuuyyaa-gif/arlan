@@ -1,0 +1,111 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_upper_landing_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_figure.png" id="2_fig"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="3_room"]
+[ext_resource type="Script" path="res://scripts/lighting.gd" id="4_light"]
+[ext_resource type="Script" path="res://scripts/room_gate.gd" id="5_gate"]
+[ext_resource type="Script" path="res://scripts/shadow_figure.gd" id="6_fig"]
+[ext_resource type="Script" path="res://scripts/dollhouse_puzzle.gd" id="7_doll"]
+[ext_resource type="Script" path="res://scripts/torn_photo_frame.gd" id="8_photo"]
+[ext_resource type="Script" path="res://scripts/device.gd" id="9_dev"]
+[ext_resource type="Script" path="res://scripts/hide_spot.gd" id="10_hide"]
+
+[sub_resource type="RectangleShape2D" id="Shape_lift"]
+size = Vector2(140, 520)
+
+[sub_resource type="RectangleShape2D" id="Shape_dollhouse"]
+size = Vector2(210, 340)
+
+[sub_resource type="RectangleShape2D" id="Shape_photo"]
+size = Vector2(200, 230)
+
+[sub_resource type="RectangleShape2D" id="Shape_chair"]
+size = Vector2(240, 290)
+
+[sub_resource type="RectangleShape2D" id="Shape_parlor"]
+size = Vector2(230, 560)
+
+[sub_resource type="RectangleShape2D" id="Shape_hide"]
+size = Vector2(280, 110)
+
+[node name="UpperLanding" type="Node2D"]
+script = ExtResource("3_room")
+intro_message = "Холл второго этажа. Посередине на постаменте стоит кукольный домик — точная копия этого особняка, а справа под портретом Архипа Воронова ждёт пустое хозяйское кресло."
+vignette_strength = 0.88
+vignette_inner = 0.3
+vignette_outer = 0.78
+
+[node name="Dark" type="CanvasModulate" parent="."]
+script = ExtResource("4_light")
+base = 0.9
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="ShadowFigure" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(640, 360)
+texture = ExtResource("2_fig")
+script = ExtResource("6_fig")
+
+[node name="Door" type="Area2D" parent="."]
+position = Vector2(65, 380)
+script = ExtResource("5_gate")
+display_name = "Решётка лифта вниз"
+target_scene = "res://scenes/rooms/lift_shaft.tscn"
+open_text = "Вы вошли в клеть лифта и спустились в шахту."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+shape = SubResource("Shape_lift")
+
+[node name="Dollhouse" type="Area2D" parent="."]
+position = Vector2(548, 495)
+script = ExtResource("7_doll")
+display_name = "Кукольный домик"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dollhouse"]
+shape = SubResource("Shape_dollhouse")
+
+[node name="TornPhoto" type="Area2D" parent="."]
+position = Vector2(855, 210)
+script = ExtResource("8_photo")
+display_name = "Портретная рама Архипа Воронова"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TornPhoto"]
+shape = SubResource("Shape_photo")
+
+[node name="MasterChair" type="Area2D" parent="."]
+position = Vector2(885, 515)
+script = ExtResource("9_dev")
+display_name = "Кресло Хозяина дома"
+requires_items = Array[String](["master_ring"])
+consume_items = true
+missing_text = "Высокое кресло Архипа Воронова. В подлокотнике круглое клеймо под Перстень Хозяина (из шахматного столика в гостиной)."
+success_flag = "master_throne_claimed"
+success_text = "Вы надели Перстень Хозяина и опустились в кресло под портретом. Нажмите ещё раз, чтобы принять власть над домом."
+done_text = "Кресло Хозяина ждёт вас."
+ending_title = "НОВЫЙ ХОЗЯИН ДОМА"
+ending_text = "Вы надели перстень Архипа Воронова и остались в кресле на втором этаже. Двери дома заперлись по вашей воле, а тени в коридоре склонили головы перед новым Хозяином."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MasterChair"]
+shape = SubResource("Shape_chair")
+
+[node name="ParlorDoor" type="Area2D" parent="."]
+position = Vector2(1145, 360)
+script = ExtResource("5_gate")
+display_name = "Дверь в музыкальную гостиную"
+target_scene = "res://scenes/rooms/music_parlor.tscn"
+open_text = "Вы открыли дверь с лирой и вошли в музыкальную гостиную."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParlorDoor"]
+shape = SubResource("Shape_parlor")
+
+[node name="HideSpot" type="Area2D" parent="."]
+position = Vector2(260, 620)
+script = ExtResource("10_hide")
+display_name = "За балюстрадой"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot"]
+shape = SubResource("Shape_hide")

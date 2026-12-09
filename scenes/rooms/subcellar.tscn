@@ -1,0 +1,180 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_subcellar_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_figure.png" id="2_fig"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="3_room"]
+[ext_resource type="Script" path="res://scripts/flag_light.gd" id="4_flaglight"]
+[ext_resource type="Script" path="res://scripts/hotspot.gd" id="5_hot"]
+[ext_resource type="Script" path="res://scripts/room_gate.gd" id="6_gate"]
+[ext_resource type="Script" path="res://scripts/shadow_figure.gd" id="7_fig"]
+[ext_resource type="Script" path="res://scripts/device.gd" id="8_dev"]
+[ext_resource type="Script" path="res://scripts/code_lock.gd" id="9_lock"]
+[ext_resource type="Script" path="res://scripts/hide_spot.gd" id="10_hide"]
+
+[sub_resource type="RectangleShape2D" id="Shape_lantern"]
+size = Vector2(130, 180)
+
+[sub_resource type="RectangleShape2D" id="Shape_grate"]
+size = Vector2(340, 130)
+
+[sub_resource type="RectangleShape2D" id="Shape_ladder"]
+size = Vector2(150, 560)
+
+[sub_resource type="RectangleShape2D" id="Shape_post"]
+size = Vector2(130, 430)
+
+[sub_resource type="RectangleShape2D" id="Shape_crate"]
+size = Vector2(110, 110)
+
+[sub_resource type="RectangleShape2D" id="Shape_hide"]
+size = Vector2(260, 90)
+
+
+
+[sub_resource type="RectangleShape2D" id="Shape_chimney"]
+size = Vector2(180, 340)
+
+[sub_resource type="RectangleShape2D" id="Shape_opening"]
+size = Vector2(260, 300)
+
+
+[sub_resource type="RectangleShape2D" id="Shape_wellpass"]
+size = Vector2(170, 220)
+
+[node name="SubCellar" type="Node2D"]
+script = ExtResource("3_room")
+intro_message = "Подпол. Земля, камень и сырость. Свет сюда почти не доходит — темно так, что больно глазам."
+vignette_strength = 1.0
+vignette_inner = 0.22
+vignette_outer = 0.68
+
+[node name="Dark" type="CanvasModulate" parent="."]
+script = ExtResource("4_flaglight")
+flag = "lamp_lit"
+lit_brightness = 1.0
+unlit_brightness = 0.3
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="ShadowFigure" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(640, 360)
+texture = ExtResource("2_fig")
+script = ExtResource("7_fig")
+
+[node name="Lantern" type="Area2D" parent="."]
+position = Vector2(997, 200)
+script = ExtResource("8_dev")
+display_name = "Керосиновая лампа"
+requires_items = Array[String](["kerosene", "matches"])
+missing_text = "Лампа пустая и сухая. Нужно и топливо, и огонь."
+success_flag = "lamp_lit"
+success_text = "Вы залили керосин и чиркнули спичкой. Лампа загорелась, вырвав подпол из темноты."
+journal_id = "lamp_rule"
+journal_title = "Лампа в подполе"
+journal_text = "Керосиновая лампа на столбе. Без топлива и огня она не горит."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lantern"]
+shape = SubResource("Shape_lantern")
+
+[node name="Grate" type="Area2D" parent="."]
+position = Vector2(815, 490)
+script = ExtResource("9_lock")
+display_name = "Решётка в полу"
+title = "Решётка в полу"
+code = "4798"
+hint = "на решётке выцарапано: две последние цифры года дома, потом две последние цифры года хозяина — и всё наоборот."
+puzzle_id = "subcellar_grate"
+requires_flag = "lamp_lit"
+requires_flag_text = "В такой темноте под ногами ничего не разглядеть. Сначала нужно зажечь лампу."
+success_flag = "grate_open"
+success_text = "Решётка со скрежетом отошла в сторону. Под ней — узкий земляной лаз, из которого тянет холодом."
+journal_id = "grate_code"
+journal_title = "Царапина на решётке"
+journal_text = "«Код — четыре цифры: две последние цифры года дома, потом две последние цифры года хозяина. Прочитай всё наоборот»"
+ending_title = "ПОБЕГ"
+ending_text = "Вы протиснулись в лаз и ползли, пока земля не расступилась. Ночной воздух, мокрые ветки, далёкие огни. Дом остался позади — со всеми его тайнами."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grate"]
+shape = SubResource("Shape_grate")
+
+[node name="Ladder" type="Area2D" parent="."]
+position = Vector2(150, 300)
+script = ExtResource("6_gate")
+display_name = "Лаза наверх"
+target_scene = "res://scenes/rooms/basement.tscn"
+open_text = "Вы вскарабкались по земляным уступам обратно в подвал."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder"]
+shape = SubResource("Shape_ladder")
+
+[node name="Post" type="Area2D" parent="."]
+position = Vector2(315, 500)
+script = ExtResource("5_hot")
+display_name = "Столб"
+look_text = "Толстый деревянный столб, подпирающий дом. Он весь посерел от сырости."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Post"]
+shape = SubResource("Shape_post")
+
+[node name="CrateLeft" type="Area2D" parent="."]
+position = Vector2(55, 387)
+script = ExtResource("5_hot")
+display_name = "Ящик"
+look_text = "Подгнивший ящик. Из щелей сыплется земля."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrateLeft"]
+shape = SubResource("Shape_crate")
+
+[node name="HideSpot" type="Area2D" parent="."]
+position = Vector2(600, 668)
+script = ExtResource("10_hide")
+display_name = "В земляной яме"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot"]
+shape = SubResource("Shape_hide")
+
+[node name="Chimney" type="Area2D" parent="."]
+position = Vector2(1160, 250)
+script = ExtResource("8_dev")
+display_name = "Дымоход"
+requires_items = Array[String](["hook_rope"])
+consume_items = true
+missing_text = "Отвесная каменная труба. Зацепиться нечем."
+success_flag = "chimney_open"
+success_text = "Крюк со звоном зацепился за край дымохода. Верёвка натянулась — можно лезть."
+done_text = "Верёвка висит, крюк держит."
+ending_title = "ПОБЕГ ЧЕРЕЗ ДЫМОХОД"
+ending_text = "Вы лезли вверх по холодному камню, упираясь в стены. Дымоход вывел на крышу — а оттуда было рукой подать до ветки и до земли. Дом остался внизу, чёрный и молчаливый."
+journal_id = "chimney"
+journal_title = "Дымоход"
+journal_text = "Отвесная каменная труба. Зацепиться нечем — нужна верёвка с крюком."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chimney"]
+shape = SubResource("Shape_chimney")
+
+[node name="WallOpening" type="Area2D" parent="."]
+position = Vector2(640, 250)
+script = ExtResource("6_gate")
+display_name = "Тёмный проём в стене"
+target_scene = "res://scenes/rooms/nursery.tscn"
+required_flag = "lamp_lit"
+locked_text = "В темноте не разобрать, что там. Сначала нужно зажечь лампу."
+open_text = "За проёмом оказалась низкая дверь. Она открылась внутрь — в комнату, которой в этом доме быть не должно."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallOpening"]
+shape = SubResource("Shape_opening")
+
+[node name="WellPassage" type="Area2D" parent="."]
+position = Vector2(465, 330)
+script = ExtResource("6_gate")
+display_name = "Боковой лаз во двор"
+target_scene = "res://scenes/rooms/well_yard.tscn"
+required_flag = "lamp_lit"
+locked_text = "Без света туда не сунуться. Сначала зажгите лампу."
+open_text = "Вы пролезли через каменный отвод во внутренний двор с колодцем."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WellPassage"]
+shape = SubResource("Shape_wellpass")

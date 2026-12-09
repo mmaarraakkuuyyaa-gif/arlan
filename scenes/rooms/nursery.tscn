@@ -1,0 +1,118 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_nursery_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_figure.png" id="2_fig"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="3_room"]
+[ext_resource type="Script" path="res://scripts/lighting.gd" id="4_light"]
+[ext_resource type="Script" path="res://scripts/hotspot.gd" id="5_hot"]
+[ext_resource type="Script" path="res://scripts/room_gate.gd" id="6_gate"]
+[ext_resource type="Script" path="res://scripts/shadow_figure.gd" id="7_fig"]
+[ext_resource type="Script" path="res://scripts/music_box.gd" id="8_box"]
+[ext_resource type="Script" path="res://scripts/hide_spot.gd" id="9_hide"]
+
+[sub_resource type="RectangleShape2D" id="Shape_bed"]
+size = Vector2(400, 110)
+
+[sub_resource type="RectangleShape2D" id="Shape_marks"]
+size = Vector2(150, 80)
+
+[sub_resource type="RectangleShape2D" id="Shape_window"]
+size = Vector2(194, 187)
+
+[sub_resource type="RectangleShape2D" id="Shape_table"]
+size = Vector2(320, 120)
+
+[sub_resource type="RectangleShape2D" id="Shape_box"]
+size = Vector2(170, 130)
+
+[sub_resource type="RectangleShape2D" id="Shape_door"]
+size = Vector2(200, 420)
+
+[sub_resource type="RectangleShape2D" id="Shape_hide"]
+size = Vector2(300, 80)
+
+
+[node name="Nursery" type="Node2D"]
+script = ExtResource("3_room")
+intro_message = "Детская. Маленькая кровать, окно с прутьями и пыль, которая здесь старше вас. Позади остался проём в подпол. Над кроватью кто-то царапал стену ногтем."
+vignette_strength = 0.9
+vignette_inner = 0.3
+vignette_outer = 0.8
+
+[node name="Dark" type="CanvasModulate" parent="."]
+script = ExtResource("4_light")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="ShadowFigure" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(640, 360)
+texture = ExtResource("2_fig")
+script = ExtResource("7_fig")
+
+[node name="Bed" type="Area2D" parent="."]
+position = Vector2(280, 566)
+script = ExtResource("5_hot")
+display_name = "Детская кровать"
+look_text = "Узкая кровать, короткая даже для ребёнка. Одеяло сложено так ровно, будто его никогда не сминали."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bed"]
+shape = SubResource("Shape_bed")
+
+[node name="WallMarks" type="Area2D" parent="."]
+position = Vector2(303, 328)
+script = ExtResource("5_hot")
+display_name = "Царапины на стене"
+look_text = "Четыре неровные палочки над кроватью — как счёт. Рядом детским почерком: «смеётся через два, потом десять, потом двадцать, потом пять»."
+journal_id = "girl_rhythm"
+journal_title = "Её ритм"
+journal_text = "«Она смеётся через два, потом десять, потом двадцать, потом пять — и всё сначала.» Шкатулка в детской: четыре кнопки — 20, 5, 2, 10. Нажать в её порядке."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallMarks"]
+shape = SubResource("Shape_marks")
+
+[node name="Window" type="Area2D" parent="."]
+position = Vector2(928, 131)
+script = ExtResource("5_hot")
+display_name = "Окно"
+look_text = "Снаружи окно забито прутьями. Стёкла целые: отсюда никто не пытался вылезти. Или не смог."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Window"]
+shape = SubResource("Shape_window")
+
+[node name="Table" type="Area2D" parent="."]
+position = Vector2(1078, 566)
+script = ExtResource("5_hot")
+display_name = "Столик"
+look_text = "Низкий столик. В пыли круглый след от чего-то, что стояло здесь очень долго."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table"]
+shape = SubResource("Shape_table")
+
+[node name="MusicBox" type="Area2D" parent="."]
+position = Vector2(1114, 470)
+script = ExtResource("8_box")
+display_name = "Шкатулка"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MusicBox"]
+shape = SubResource("Shape_box")
+
+[node name="Door" type="Area2D" parent="."]
+position = Vector2(600, 420)
+script = ExtResource("6_gate")
+display_name = "Проём в подпол"
+target_scene = "res://scenes/rooms/subcellar.tscn"
+open_text = "Вы пригнулись и шагнули обратно в тёмный подпол."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+shape = SubResource("Shape_door")
+
+[node name="HideSpot" type="Area2D" parent="."]
+position = Vector2(280, 670)
+script = ExtResource("9_hide")
+display_name = "Под кроватью"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot"]
+shape = SubResource("Shape_hide")

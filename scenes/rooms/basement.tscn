@@ -1,0 +1,148 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_basement_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_figure.png" id="2_fig"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="3_room"]
+[ext_resource type="Script" path="res://scripts/lighting.gd" id="4_light"]
+[ext_resource type="Script" path="res://scripts/hotspot.gd" id="5_hot"]
+[ext_resource type="Script" path="res://scripts/pipe_valves.gd" id="6_valves"]
+[ext_resource type="Script" path="res://scripts/hatch.gd" id="7_hatch"]
+[ext_resource type="Script" path="res://scripts/shadow_figure.gd" id="8_fig"]
+
+[ext_resource type="Script" path="res://scripts/hide_spot.gd" id="20_hide"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_hook.png" id="ext_hook"]
+
+[sub_resource type="RectangleShape2D" id="Shape_stairs"]
+size = Vector2(120, 310)
+
+[sub_resource type="RectangleShape2D" id="Shape_lantern"]
+size = Vector2(70, 100)
+
+[sub_resource type="RectangleShape2D" id="Shape_valves"]
+size = Vector2(560, 120)
+
+[sub_resource type="RectangleShape2D" id="Shape_hatch"]
+size = Vector2(370, 95)
+
+[sub_resource type="RectangleShape2D" id="Shape_crates"]
+size = Vector2(190, 260)
+
+[sub_resource type="RectangleShape2D" id="Shape_pipes"]
+size = Vector2(190, 380)
+
+
+[sub_resource type="RectangleShape2D" id="Shape_hide"]
+size = Vector2(170, 170)
+
+
+[sub_resource type="RectangleShape2D" id="Shape_hook"]
+size = Vector2(120, 120)
+
+[sub_resource type="RectangleShape2D" id="Shape_laundry"]
+size = Vector2(150, 260)
+
+[node name="Basement" type="Node2D"]
+script = ExtResource("3_room")
+intro_message = "Ступени вывели в бетонный подвал. Пахнет ржавчиной и паром. Свет здесь не держится."
+vignette_strength = 0.88
+vignette_inner = 0.3
+vignette_outer = 0.8
+
+[node name="Dark" type="CanvasModulate" parent="."]
+script = ExtResource("4_light")
+base = 0.85
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="ShadowFigure" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(640, 360)
+texture = ExtResource("2_fig")
+script = ExtResource("8_fig")
+
+[node name="Stairs" type="Area2D" parent="."]
+position = Vector2(56, 456)
+script = ExtResource("5_hot")
+display_name = "Лестница"
+look_text = "Ступени ведут наверх. Дверь наверху захлопнулась — обратно не выйти."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stairs"]
+shape = SubResource("Shape_stairs")
+
+[node name="Lantern" type="Area2D" parent="."]
+position = Vector2(175, 225)
+script = ExtResource("5_hot")
+display_name = "Фонарь"
+look_text = "Керосиновый фонарь. Пламя дёргается, хотя сквозняка нет."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lantern"]
+shape = SubResource("Shape_lantern")
+
+[node name="PipeValves" type="Area2D" parent="."]
+position = Vector2(705, 66)
+script = ExtResource("6_valves")
+display_name = "Вентили на трубе"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PipeValves"]
+shape = SubResource("Shape_valves")
+
+[node name="Hatch" type="Area2D" parent="."]
+position = Vector2(643, 665)
+script = ExtResource("7_hatch")
+display_name = "Люк в полу"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hatch"]
+shape = SubResource("Shape_hatch")
+
+[node name="Pipes" type="Area2D" parent="."]
+position = Vector2(1180, 200)
+script = ExtResource("5_hot")
+display_name = "Трубы"
+look_text = "Толстые трубы уходят в стену. Похоже, весь дом дышит через них. Внутри что-то гудит."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipes"]
+shape = SubResource("Shape_pipes")
+
+[node name="Crates" type="Area2D" parent="."]
+position = Vector2(1128, 500)
+script = ExtResource("5_hot")
+display_name = "Ящики"
+look_text = "Крышки прибиты гвоздями. На одном выжжено: «НЕ СМОТРЕТЬ ВНУТРЬ»."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crates"]
+shape = SubResource("Shape_crates")
+[node name="HideSpot" type="Area2D" parent="."]
+position = Vector2(1175, 590)
+script = ExtResource("20_hide")
+display_name = "За ящиками"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot"]
+shape = SubResource("Shape_hide")
+
+[node name="Hook" type="Area2D" parent="."]
+position = Vector2(1040, 290)
+script = ExtResource("5_hot")
+display_name = "Железный крюк"
+look_text = "На трубе висит тяжёлый железный крюк с кольцом."
+gives_item = "hook"
+
+[node name="Sprite2D" type="Sprite2D" parent="Hook"]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("ext_hook")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hook"]
+shape = SubResource("Shape_hook")
+
+[node name="LaundryDoor" type="Area2D" parent="."]
+position = Vector2(300, 420)
+script = ExtResource("5_hot")
+display_name = "Дверь в прачечную"
+look_text = "Сырая дверь в подвальную прачечную."
+go_to_scene = "res://scenes/rooms/laundry.tscn"
+go_to_text = "Вы толкнули сырую дверь и вошли в подвальную прачечную."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LaundryDoor"]
+shape = SubResource("Shape_laundry")

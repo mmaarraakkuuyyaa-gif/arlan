@@ -1,0 +1,116 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_hideout_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_figure.png" id="2_fig"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="3_room"]
+[ext_resource type="Script" path="res://scripts/lighting.gd" id="4_light"]
+[ext_resource type="Script" path="res://scripts/hotspot.gd" id="5_hot"]
+[ext_resource type="Script" path="res://scripts/room_gate.gd" id="6_gate"]
+[ext_resource type="Script" path="res://scripts/shadow_figure.gd" id="7_fig"]
+[ext_resource type="Script" path="res://scripts/code_lock.gd" id="8_lock"]
+[ext_resource type="Script" path="res://scripts/hide_spot.gd" id="9_hide"]
+
+[sub_resource type="RectangleShape2D" id="Shape_safe"]
+size = Vector2(340, 320)
+
+[sub_resource type="RectangleShape2D" id="Shape_stool"]
+size = Vector2(250, 150)
+
+[sub_resource type="RectangleShape2D" id="Shape_cloth"]
+size = Vector2(110, 330)
+
+[sub_resource type="RectangleShape2D" id="Shape_candle"]
+size = Vector2(110, 120)
+
+[sub_resource type="RectangleShape2D" id="Shape_gap"]
+size = Vector2(110, 640)
+
+[sub_resource type="RectangleShape2D" id="Shape_hide"]
+size = Vector2(260, 110)
+
+
+[node name="Hideout" type="Node2D"]
+script = ExtResource("3_room")
+intro_message = "Тайник за шкафом. Крошечная ниша: серая стена, табурет и запах ржавчины. Здесь что-то прятали."
+vignette_strength = 0.95
+vignette_inner = 0.26
+vignette_outer = 0.72
+
+[node name="Dark" type="CanvasModulate" parent="."]
+script = ExtResource("4_light")
+base = 0.9
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="ShadowFigure" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(640, 360)
+texture = ExtResource("2_fig")
+script = ExtResource("7_fig")
+
+[node name="Safe" type="Area2D" parent="."]
+position = Vector2(835, 293)
+script = ExtResource("8_lock")
+display_name = "Сейф в стене"
+title = "Сейф в стене"
+code = "0325"
+hint = "царапина на сейфе: код — тот же, что открыл ящик в кабинете, только наоборот."
+puzzle_id = "hideout_safe"
+success_flag = "hideout_safe_open"
+success_item = "matches"
+success_text = "Сейф открылся. Внутри лежал почти полный коробок спичек."
+opened_text = "Сейф пуст."
+journal_id = "backwards_code"
+journal_title = "Царапина на сейфе"
+journal_text = "«Замок помнит прошлое: код — тот же, что открыл ящик в кабинете, только наоборот»"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Safe"]
+shape = SubResource("Shape_safe")
+
+[node name="Stool" type="Area2D" parent="."]
+position = Vector2(353, 570)
+script = ExtResource("5_hot")
+display_name = "Табурет"
+look_text = "Низкий табурет. Ножки стёрты до блеска — на нём стояли очень часто."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stool"]
+shape = SubResource("Shape_stool")
+
+[node name="Cloth" type="Area2D" parent="."]
+position = Vector2(344, 256)
+script = ExtResource("5_hot")
+display_name = "Тряпка на гвозде"
+look_text = "Под истлевшей тряпкой на гвозде висел Железный ключ I."
+gives_item = "tri_key_1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cloth"]
+shape = SubResource("Shape_cloth")
+
+[node name="Candle" type="Area2D" parent="."]
+position = Vector2(1037, 628)
+script = ExtResource("5_hot")
+display_name = "Свеча"
+look_text = "Огарок свечи на полу. Фитиль чёрный, воск оплыл на всю стену."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candle"]
+shape = SubResource("Shape_candle")
+
+[node name="Gap" type="Area2D" parent="."]
+position = Vector2(60, 360)
+script = ExtResource("6_gate")
+display_name = "Щель за шкафом"
+target_scene = "res://scenes/rooms/study.tscn"
+open_text = "Вы выбрались из тайника обратно в кабинет."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gap"]
+shape = SubResource("Shape_gap")
+
+[node name="HideSpot" type="Area2D" parent="."]
+position = Vector2(1120, 655)
+script = ExtResource("9_hide")
+display_name = "В углу ниши"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot"]
+shape = SubResource("Shape_hide")

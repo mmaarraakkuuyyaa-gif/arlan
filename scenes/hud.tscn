@@ -1,0 +1,218 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="2_vig"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vig"]
+shader = ExtResource("2_vig")
+shader_parameter/strength = 0.85
+shader_parameter/inner = 0.35
+shader_parameter/outer = 0.85
+shader_parameter/tint = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.06, 0.06, 0.09, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7, 0.62, 0.45, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="HUD" type="Node"]
+script = ExtResource("1_hud")
+
+[node name="Vignette" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Rect" type="ColorRect" parent="Vignette"]
+material = SubResource("ShaderMaterial_vig")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Fade" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Rect" type="ColorRect" parent="Fade"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="MessagePanel" type="PanelContainer" parent="UILayer"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -108.0
+offset_right = 420.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MessageLabel" type="Label" parent="UILayer/MessagePanel"]
+custom_minimum_size = Vector2(800, 0)
+theme_override_font_sizes/font_size = 20
+text = "..."
+autowrap_mode = 2
+
+[node name="InventoryPanel" type="PanelContainer" parent="UILayer"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 420.0
+offset_bottom = 68.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="HBox" type="HBoxContainer" parent="UILayer/InventoryPanel"]
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="UILayer/InventoryPanel/HBox"]
+theme_override_font_sizes/font_size = 17
+text = "Инвентарь:"
+
+[node name="ItemsBox" type="HBoxContainer" parent="UILayer/InventoryPanel/HBox"]
+theme_override_constants/separation = 8
+
+[node name="JournalButton" type="Button" parent="UILayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -170.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 18
+text = "Дневник (0)"
+
+[node name="HintButton" type="Button" parent="UILayer"]
+visible = false
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -226.0
+offset_top = -96.0
+offset_right = -16.0
+offset_bottom = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 17
+text = "Подсказка"
+
+[node name="JournalPanel" type="PanelContainer" parent="UILayer"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -220.0
+offset_right = 360.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="UILayer/JournalPanel"]
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="UILayer/JournalPanel/VBox"]
+theme_override_font_sizes/font_size = 24
+text = "Дневник"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="UILayer/JournalPanel/VBox"]
+custom_minimum_size = Vector2(660, 300)
+horizontal_scroll_mode = 0
+
+[node name="Entries" type="VBoxContainer" parent="UILayer/JournalPanel/VBox/Scroll"]
+theme_override_constants/separation = 6
+
+[node name="CloseButton" type="Button" parent="UILayer/JournalPanel/VBox"]
+custom_minimum_size = Vector2(0, 40)
+theme_override_font_sizes/font_size = 18
+text = "Закрыть"
+
+[node name="ModalPanel" type="PanelContainer" parent="UILayer"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -290.0
+offset_right = 250.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="ModalVBox" type="VBoxContainer" parent="UILayer/ModalPanel"]
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="HoverLabel" type="Label" parent="UILayer"]
+visible = false
+offset_left = 100.0
+offset_top = 100.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+
+[node name="EndingOverlay" type="Control" parent="UILayer"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="BG" type="ColorRect" parent="UILayer/EndingOverlay"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.02, 0.03, 0.92)
+
+[node name="VBox" type="VBoxContainer" parent="UILayer/EndingOverlay"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -160.0
+offset_right = 320.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="EndingTitle" type="Label" parent="UILayer/EndingOverlay/VBox"]
+theme_override_colors/font_color = Color(0.95, 0.85, 0.6, 1)
+theme_override_font_sizes/font_size = 44
+text = "Вы сбежали!"
+horizontal_alignment = 1
+
+[node name="EndingText" type="Label" parent="UILayer/EndingOverlay/VBox"]
+theme_override_font_sizes/font_size = 20
+text = "..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="RestartButton" type="Button" parent="UILayer/EndingOverlay/VBox"]
+custom_minimum_size = Vector2(220, 48)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Начать заново"

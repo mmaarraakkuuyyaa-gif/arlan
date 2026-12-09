@@ -1,0 +1,203 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_chamber_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_chest.png" id="2_chest"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_keypad.png" id="3_lock"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_note.png" id="4_note"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_box.png" id="5_box"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_painting.png" id="6_paint"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_figure.png" id="7_fig"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="8_room"]
+[ext_resource type="Script" path="res://scripts/lighting.gd" id="9_light"]
+[ext_resource type="Script" path="res://scripts/hotspot.gd" id="10_hot"]
+[ext_resource type="Script" path="res://scripts/note.gd" id="11_note"]
+[ext_resource type="Script" path="res://scripts/wall_lock.gd" id="12_lock"]
+[ext_resource type="Script" path="res://scripts/secret_box.gd" id="13_box"]
+[ext_resource type="Script" path="res://scripts/chest.gd" id="14_chest"]
+[ext_resource type="Script" path="res://scripts/portrait.gd" id="15_port"]
+[ext_resource type="Script" path="res://scripts/room_gate.gd" id="16_gate"]
+[ext_resource type="Script" path="res://scripts/shadow_figure.gd" id="17_fig"]
+[ext_resource type="Script" path="res://scripts/hub_door.gd" id="21_hub"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_hub_door.png" id="22_hubdoor"]
+
+[ext_resource type="Script" path="res://scripts/hide_spot.gd" id="20_hide"]
+
+[sub_resource type="RectangleShape2D" id="Shape_bed"]
+size = Vector2(262, 250)
+
+[sub_resource type="RectangleShape2D" id="Shape_window"]
+size = Vector2(163, 162)
+
+[sub_resource type="RectangleShape2D" id="Shape_bulb"]
+size = Vector2(64, 92)
+
+[sub_resource type="RectangleShape2D" id="Shape_painting"]
+size = Vector2(168, 210)
+
+[sub_resource type="RectangleShape2D" id="Shape_lock"]
+size = Vector2(150, 220)
+
+[sub_resource type="RectangleShape2D" id="Shape_box"]
+size = Vector2(170, 140)
+
+[sub_resource type="RectangleShape2D" id="Shape_note"]
+size = Vector2(130, 130)
+
+[sub_resource type="RectangleShape2D" id="Shape_chest"]
+size = Vector2(230, 210)
+
+[sub_resource type="RectangleShape2D" id="Shape_door"]
+size = Vector2(118, 480)
+
+
+[sub_resource type="RectangleShape2D" id="Shape_hide"]
+size = Vector2(250, 90)
+
+
+[sub_resource type="RectangleShape2D" id="Shape_sill"]
+size = Vector2(170, 44)
+
+[sub_resource type="RectangleShape2D" id="Shape_hubdoor"]
+size = Vector2(156, 356)
+
+[node name="Chamber" type="Node2D"]
+script = ExtResource("8_room")
+intro_message = "Вы проснулись на холодном полу. Голая стена, железная койка, дверь без ручки. Свет мигает."
+vignette_strength = 0.6
+
+[node name="Dark" type="CanvasModulate" parent="."]
+script = ExtResource("9_light")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="ShadowFigure" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(640, 360)
+texture = ExtResource("7_fig")
+script = ExtResource("17_fig")
+
+[node name="Bed" type="Area2D" parent="."]
+position = Vector2(131, 456)
+script = ExtResource("10_hot")
+display_name = "Кровать"
+look_text = "Железная койка. Пружины скрипят от одного взгляда. Здесь спали — и, кажется, не по своей воле."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bed"]
+shape = SubResource("Shape_bed")
+
+[node name="Window" type="Area2D" parent="."]
+position = Vector2(862, 131)
+script = ExtResource("10_hot")
+display_name = "Окно"
+look_text = "За решёткой — глухая стена и полоска серого неба. Прутья вмурованы в бетон."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Window"]
+shape = SubResource("Shape_window")
+
+[node name="Bulb" type="Area2D" parent="."]
+position = Vector2(634, 44)
+script = ExtResource("10_hot")
+display_name = "Лампочка"
+look_text = "Голая лампочка на проводе. Она мигает — и в темноте вам чудится движение."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bulb"]
+shape = SubResource("Shape_bulb")
+
+[node name="Painting" type="Area2D" parent="."]
+position = Vector2(830, 340)
+script = ExtResource("15_port")
+display_name = "Портрет"
+
+[node name="Sprite2D" type="Sprite2D" parent="Painting"]
+texture = ExtResource("6_paint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Painting"]
+shape = SubResource("Shape_painting")
+
+[node name="WallLock" type="Area2D" parent="."]
+position = Vector2(1060, 240)
+script = ExtResource("12_lock")
+display_name = "Кодовый замок"
+
+[node name="Sprite2D" type="Sprite2D" parent="WallLock"]
+texture = ExtResource("3_lock")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLock"]
+shape = SubResource("Shape_lock")
+
+[node name="SecretBox" type="Area2D" parent="."]
+position = Vector2(1060, 450)
+script = ExtResource("13_box")
+display_name = "Потайной ящик"
+
+[node name="Sprite2D" type="Sprite2D" parent="SecretBox"]
+texture = ExtResource("5_box")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SecretBox"]
+shape = SubResource("Shape_box")
+
+[node name="Note" type="Area2D" parent="."]
+position = Vector2(150, 380)
+script = ExtResource("11_note")
+display_name = "Записка"
+
+[node name="Sprite2D" type="Sprite2D" parent="Note"]
+texture = ExtResource("4_note")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Note"]
+shape = SubResource("Shape_note")
+
+[node name="Chest" type="Area2D" parent="."]
+position = Vector2(430, 600)
+script = ExtResource("14_chest")
+display_name = "Сундук"
+
+[node name="Sprite2D" type="Sprite2D" parent="Chest"]
+texture = ExtResource("2_chest")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chest"]
+shape = SubResource("Shape_chest")
+
+[node name="Door" type="Area2D" parent="."]
+position = Vector2(1224, 335)
+script = ExtResource("16_gate")
+display_name = "Дверь"
+target_scene = "res://scenes/rooms/corridor.tscn"
+required_item = "main_key"
+locked_text = "Дверь заперта. Без Главного ключа её не открыть."
+open_text = "Главный ключ повернулся в замке. Дверь отворилась."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+shape = SubResource("Shape_door")
+[node name="HideSpot" type="Area2D" parent="."]
+position = Vector2(131, 545)
+script = ExtResource("20_hide")
+display_name = "Под кроватью"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot"]
+shape = SubResource("Shape_hide")
+
+[node name="WindowSill" type="Area2D" parent="."]
+position = Vector2(862, 232)
+script = ExtResource("10_hot")
+display_name = "Царапины под окном"
+look_text = "Под оконной рамой кто-то выцарапал: «1889». Год, когда построили дом."
+journal_id = "house_year"
+journal_title = "Год под окном"
+journal_text = "Под оконной рамой выцарапано: 1889 — год постройки дома."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WindowSill"]
+shape = SubResource("Shape_sill")
+
+[node name="HubDoor" type="Area2D" parent="."]
+position = Vector2(530, 288)
+script = ExtResource("21_hub")
+display_name = "Дверь во все новые комнаты"
+
+[node name="Sprite2D" type="Sprite2D" parent="HubDoor"]
+texture = ExtResource("22_hubdoor")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HubDoor"]
+shape = SubResource("Shape_hubdoor")

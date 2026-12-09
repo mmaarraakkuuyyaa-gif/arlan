@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://bnsctptspby64"]
+
+[ext_resource type="Texture2D" uid="uid://4p7u7mtwkw6n" path="res://assets/generated/mono_hall_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" uid="uid://dqkiumxf2a88d" path="res://assets/generated/mono_figure.png" id="2_fig"]
+[ext_resource type="Script" uid="uid://qbewrj6i4xa8" path="res://scripts/room.gd" id="3_room"]
+[ext_resource type="Script" uid="uid://7nsm2o2qtsxv" path="res://scripts/corridor.gd" id="4_light"]
+[ext_resource type="Script" uid="uid://dgdggsrowutk4" path="res://scripts/hotspot.gd" id="5_hot"]
+[ext_resource type="Script" uid="uid://db6kn50h83tyh" path="res://scripts/fuse_box.gd" id="6_fuse"]
+[ext_resource type="Script" uid="uid://cxmpdrutheg7g" path="res://scripts/room_gate.gd" id="7_gate"]
+[ext_resource type="Script" uid="uid://bhwlwomufjnxn" path="res://scripts/shadow_figure.gd" id="8_fig"]
+[ext_resource type="Script" uid="uid://buhk6n6y38t8" path="res://scripts/hide_spot.gd" id="20_hide"]
+
+[sub_resource type="RectangleShape2D" id="Shape_fusebox"]
+size = Vector2(100, 150)
+
+[sub_resource type="RectangleShape2D" id="Shape_door"]
+size = Vector2(140, 330)
+
+[sub_resource type="RectangleShape2D" id="Shape_d1"]
+size = Vector2(138, 320)
+
+[sub_resource type="RectangleShape2D" id="Shape_d2"]
+size = Vector2(137, 320)
+
+[sub_resource type="RectangleShape2D" id="Shape_d4"]
+size = Vector2(144, 320)
+
+[sub_resource type="RectangleShape2D" id="Shape_d5"]
+size = Vector2(144, 320)
+
+[sub_resource type="RectangleShape2D" id="Shape_lamp"]
+size = Vector2(110, 90)
+
+[sub_resource type="RectangleShape2D" id="Shape_floornote"]
+size = Vector2(240, 110)
+
+[sub_resource type="RectangleShape2D" id="Shape_hide"]
+size = Vector2(76, 280)
+
+[sub_resource type="RectangleShape2D" id="Shape_pantry"]
+size = Vector2(100, 300)
+
+[node name="Corridor" type="Node2D" unique_id=1816742207]
+script = ExtResource("3_room")
+intro_message = "Дверь захлопнулась за спиной. Коридор тонет во мраке — хоть глаз выколи. Пять одинаковых дверей."
+vignette_inner = 0.3
+vignette_outer = 0.8
+
+[node name="Dark" type="CanvasModulate" parent="." unique_id=1262561333]
+script = ExtResource("4_light")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=542500451]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="ShadowFigure" type="Sprite2D" parent="." unique_id=888307081]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(640, 360)
+texture = ExtResource("2_fig")
+script = ExtResource("8_fig")
+
+[node name="FuseBox" type="Area2D" parent="." unique_id=824526843]
+position = Vector2(50, 306)
+script = ExtResource("6_fuse")
+display_name = "Щиток"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FuseBox" unique_id=1922421054]
+shape = SubResource("Shape_fusebox")
+
+[node name="BasementDoor" type="Area2D" parent="." unique_id=1653800776]
+position = Vector2(647, 365)
+script = ExtResource("7_gate")
+target_scene = "res://scenes/rooms/basement.tscn"
+required_flag = "lights_on"
+locked_text = "В темноте не разобрать, какая из дверей ведёт вниз. Сначала нужно зажечь свет."
+open_text = "Вы нашли нужную дверь и толкнули её."
+display_name = "Дверь в конце коридора"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BasementDoor" unique_id=567710360]
+shape = SubResource("Shape_door")
+
+[node name="Doorway1" type="Area2D" parent="." unique_id=1764744419]
+position = Vector2(200, 365)
+script = ExtResource("7_gate")
+target_scene = "res://scenes/rooms/chamber.tscn"
+open_text = "Вы вернулись в комнату, из которой начали."
+display_name = "Дверь назад в комнату"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorway1" unique_id=632395376]
+shape = SubResource("Shape_d1")
+
+[node name="Doorway2" type="Area2D" parent="." unique_id=448369923]
+position = Vector2(418, 365)
+script = ExtResource("5_hot")
+look_text = "Приоткрыта. За ней угадываются письменный стол и шкаф с книгами."
+go_to_scene = "res://scenes/rooms/study.tscn"
+go_to_text = "Вы вошли в кабинет."
+display_name = "Дверь в кабинет"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorway2" unique_id=563197930]
+shape = SubResource("Shape_d2")
+
+[node name="Doorway4" type="Area2D" parent="." unique_id=479355593]
+position = Vector2(878, 365)
+script = ExtResource("5_hot")
+look_text = "Крутая лестница вверх, в темноту. На ступенях — следы босых ног."
+go_to_scene = "res://scenes/rooms/attic.tscn"
+go_to_text = "Вы поднялись по скрипучей лестнице на чердак."
+go_requires_flag = "lights_on"
+go_locked_text = "Слишком темно. Сначала нужно починить свет в коридоре."
+display_name = "Лестница на чердак"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorway4" unique_id=2105669813]
+shape = SubResource("Shape_d4")
+
+[node name="Doorway5" type="Area2D" parent="." unique_id=861494377]
+position = Vector2(1159, 365)
+script = ExtResource("5_hot")
+look_text = "Тяжёлая дверь в прихожую."
+go_to_scene = "res://scenes/rooms/vestibule.tscn"
+go_to_text = "Вы толкнули пятую дверь и вышли в прихожую."
+go_requires_flag = "lights_on"
+go_locked_text = "В кромешной темноте ручку не нащупать. Сначала нужно зажечь свет в коридоре."
+display_name = "Дверь в прихожую"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorway5" unique_id=1668636536]
+shape = SubResource("Shape_d5")
+
+[node name="HangingLamp" type="Area2D" parent="." unique_id=995068814]
+position = Vector2(640, 50)
+script = ExtResource("5_hot")
+look_text = "Лампа под потолком не горит: в щитке не хватает предохранителя."
+alt_flag = "lights_on"
+alt_look_text = "Лампа горит, покачиваясь и отбрасывая длинные дрожащие тени."
+display_name = "Лампа"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HangingLamp" unique_id=1775031854]
+shape = SubResource("Shape_lamp")
+
+[node name="FloorNote" type="Area2D" parent="." unique_id=9951334]
+position = Vector2(350, 570)
+script = ExtResource("5_hot")
+look_text = "Скомканный обрывок бумаги. Кто-то писал второпях."
+journal_id = "valve_note"
+journal_title = "Обрывок записки"
+journal_text = "«Первый — вентиль №2. Следом — тот, чей номер вдвое больше. Потом — на единицу меньше предыдущего. Последним — тот, что остался»"
+display_name = "Обрывок на полу"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorNote" unique_id=923277883]
+shape = SubResource("Shape_floornote")
+
+[node name="HideSpot" type="Area2D" parent="." unique_id=245933813]
+position = Vector2(34, 380)
+script = ExtResource("20_hide")
+display_name = "Тёмная ниша"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot" unique_id=2116448418]
+shape = SubResource("Shape_hide")
+
+[node name="PantryDoor" type="Area2D" parent="." unique_id=905349227]
+position = Vector2(1055, 360)
+script = ExtResource("5_hot")
+look_text = "Узкая дверь. Из-за неё тянет уксусом и старой крупой."
+go_to_scene = "res://scenes/rooms/pantry.tscn"
+go_to_text = "Вы вошли в кладовую."
+display_name = "Дверь в кладовую"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PantryDoor" unique_id=205900207]
+shape = SubResource("Shape_pantry")

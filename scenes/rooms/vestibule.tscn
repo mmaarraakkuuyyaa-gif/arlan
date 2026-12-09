@@ -1,0 +1,158 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_vestibule_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_figure.png" id="2_fig"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="3_room"]
+[ext_resource type="Script" path="res://scripts/lighting.gd" id="4_light"]
+[ext_resource type="Script" path="res://scripts/room_gate.gd" id="5_gate"]
+[ext_resource type="Script" path="res://scripts/shadow_figure.gd" id="6_fig"]
+[ext_resource type="Script" path="res://scripts/creepy_mirror.gd" id="7_mirror"]
+[ext_resource type="Script" path="res://scripts/three_lock_chest.gd" id="8_chest"]
+[ext_resource type="Script" path="res://scripts/device.gd" id="9_dev"]
+[ext_resource type="Script" path="res://scripts/hide_spot.gd" id="10_hide"]
+[ext_resource type="Script" path="res://scripts/code_lock.gd" id="11_lock"]
+[ext_resource type="Script" path="res://scripts/hotspot.gd" id="12_hot"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_key_cabinet.png" id="13_cabinet"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_lift_gate.png" id="14_liftgate"]
+
+[sub_resource type="RectangleShape2D" id="Shape_arch"]
+size = Vector2(130, 560)
+
+[sub_resource type="RectangleShape2D" id="Shape_mirror"]
+size = Vector2(170, 390)
+
+[sub_resource type="RectangleShape2D" id="Shape_front_door"]
+size = Vector2(310, 620)
+
+[sub_resource type="RectangleShape2D" id="Shape_chest"]
+size = Vector2(360, 180)
+
+[sub_resource type="RectangleShape2D" id="Shape_hide"]
+size = Vector2(260, 90)
+
+[sub_resource type="RectangleShape2D" id="Shape_liftdoor"]
+size = Vector2(150, 320)
+
+[sub_resource type="RectangleShape2D" id="Shape_cabinet"]
+size = Vector2(170, 230)
+
+[sub_resource type="RectangleShape2D" id="Shape_cabnote"]
+size = Vector2(200, 90)
+
+[node name="Vestibule" type="Node2D"]
+script = ExtResource("3_room")
+intro_message = "Прихожая. Высокая парадная дверь, мутное зеркало в чёрной раме и кованый сундук под тремя навесными замками."
+vignette_strength = 0.88
+vignette_inner = 0.3
+vignette_outer = 0.78
+
+[node name="Dark" type="CanvasModulate" parent="."]
+script = ExtResource("4_light")
+base = 0.9
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="ShadowFigure" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(640, 360)
+texture = ExtResource("2_fig")
+script = ExtResource("6_fig")
+
+[node name="Door" type="Area2D" parent="."]
+position = Vector2(55, 360)
+script = ExtResource("5_gate")
+display_name = "Арка в коридор"
+target_scene = "res://scenes/rooms/corridor.tscn"
+open_text = "Вы шагнули через арку обратно в коридор."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+shape = SubResource("Shape_arch")
+
+[node name="Mirror" type="Area2D" parent="."]
+position = Vector2(298, 315)
+script = ExtResource("7_mirror")
+display_name = "Старое зеркало"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mirror"]
+shape = SubResource("Shape_mirror")
+
+[node name="FrontDoor" type="Area2D" parent="."]
+position = Vector2(640, 340)
+script = ExtResource("9_dev")
+display_name = "Парадная дверь"
+requires_items = Array[String](["sealed_locket_key"])
+consume_items = true
+missing_text = "Парадная дверь заперта на глухой замок необычной формы. Нужен Ключ Хозяина, соединённый с детским медальоном."
+success_flag = "front_door_unlocked"
+success_text = "Ключ с медальоном вошёл в замочную скважину. Засов мягко отступил — нажмите ещё раз, чтобы выйти через парадную дверь."
+done_text = "Парадная дверь отперта."
+ending_title = "ПАРАДНАЯ ДВЕРЬ"
+ending_text = "Вы не ползли в земле и не карабкались по саже. Вы вернули ей память — и вышли из дома в полный рост через парадную дверь."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FrontDoor"]
+shape = SubResource("Shape_front_door")
+
+[node name="ThreeLockChest" type="Area2D" parent="."]
+position = Vector2(1065, 575)
+script = ExtResource("8_chest")
+display_name = "Сундук с тремя замками"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ThreeLockChest"]
+shape = SubResource("Shape_chest")
+
+[node name="HideSpot" type="Area2D" parent="."]
+position = Vector2(298, 650)
+script = ExtResource("10_hide")
+display_name = "В тени под зеркалом"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot"]
+shape = SubResource("Shape_hide")
+
+[node name="LiftDoor" type="Area2D" parent="."]
+position = Vector2(960, 290)
+script = ExtResource("5_gate")
+display_name = "Шахта старого лифта"
+target_scene = "res://scenes/rooms/lift_shaft.tscn"
+open_text = "Вы отодвинули решётчатую створку и шагнули в шахту старого лифта."
+
+[node name="Sprite2D" type="Sprite2D" parent="LiftDoor"]
+texture = ExtResource("14_liftgate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LiftDoor"]
+shape = SubResource("Shape_liftdoor")
+
+[node name="KeyCabinet" type="Area2D" parent="."]
+position = Vector2(1150, 250)
+script = ExtResource("11_lock")
+display_name = "Ключница Архипа Воронова"
+title = "Ключница Архипа Воронова"
+code = "3863"
+hint = "сложите два года дома: 1889 (выцарапан под окном в комнате) + 1974 (из записки в комнате) = 3863."
+puzzle_id = "vestibule_cabinet"
+success_flag = "cabinet_open"
+success_item = "lift_crank"
+success_text = "Замок ключницы щёлкнул. Внутри лежала тяжёлая заводная рукоятка с квадратным гнездом — как раз под ворот лифта."
+opened_text = "Ключница открыта и пуста."
+journal_id = "cabinet_code"
+journal_title = "Ключница в прихожей"
+journal_text = "«Сложи год постройки дома и год, когда дом заперли — четыре цифры суммы и есть код». Год постройки — 1889 (царапина под окном в комнате), год, когда дом заперли — 1974 (записка в комнате)."
+
+[node name="Sprite2D" type="Sprite2D" parent="KeyCabinet"]
+texture = ExtResource("13_cabinet")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KeyCabinet"]
+shape = SubResource("Shape_cabinet")
+
+[node name="CabinetNote" type="Area2D" parent="."]
+position = Vector2(1150, 420)
+script = ExtResource("12_hot")
+display_name = "Надпись под ключницей"
+look_text = "На обороте ключницы вырезано: «Сложи год постройки дома и год, когда дом заперли — четыре цифры суммы и есть код»."
+journal_id = "cabinet_code"
+journal_title = "Ключница в прихожей"
+journal_text = "«Сложи год постройки дома и год, когда дом заперли — четыре цифры суммы и есть код». Год постройки — 1889 (царапина под окном в комнате), год, когда дом заперли — 1974 (записка в комнате)."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CabinetNote"]
+shape = SubResource("Shape_cabnote")

@@ -1,0 +1,263 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_house_night.png" id="1_bg"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="2_main"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_figure.png" id="3_fig"]
+
+[sub_resource type="StyleBoxFlat" id="SB_left"]
+content_margin_left = 26.0
+content_margin_top = 22.0
+content_margin_right = 26.0
+content_margin_bottom = 22.0
+bg_color = Color(0.05, 0.05, 0.06, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34, 0.34, 0.37, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_stage"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.3, 0.33, 1)
+
+[sub_resource type="ButtonGroup" id="BG_diff"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("2_main")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="Dim" type="CanvasLayer" parent="."]
+
+[node name="Rect" type="ColorRect" parent="Dim"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.03, 0.45)
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Left" type="PanelContainer" parent="UI"]
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 48.0
+offset_top = -332.0
+offset_right = 588.0
+offset_bottom = 332.0
+theme_override_styles/panel = SubResource("SB_left")
+
+[node name="VBox" type="VBoxContainer" parent="UI/Left"]
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="UI/Left/VBox"]
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 52
+text = "ХОЗЯИН ЖДЁТ"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UI/Left/VBox"]
+theme_override_colors/font_color = Color(0.72, 0.7, 0.64, 1)
+theme_override_font_sizes/font_size = 16
+text = "Хоррор-квест в запертом доме"
+horizontal_alignment = 1
+
+[node name="Sep1" type="HSeparator" parent="UI/Left/VBox"]
+
+[node name="DiffTitle" type="Label" parent="UI/Left/VBox"]
+theme_override_colors/font_color = Color(0.85, 0.82, 0.72, 1)
+theme_override_font_sizes/font_size = 17
+text = "СЛОЖНОСТЬ"
+
+[node name="DiffRow" type="HBoxContainer" parent="UI/Left/VBox"]
+theme_override_constants/separation = 6
+
+[node name="D0" type="Button" parent="UI/Left/VBox/DiffRow"]
+custom_minimum_size = Vector2(0, 40)
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("BG_diff")
+theme_override_font_sizes/font_size = 14
+text = "СПОКОЙНО"
+
+[node name="D1" type="Button" parent="UI/Left/VBox/DiffRow"]
+custom_minimum_size = Vector2(0, 40)
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("BG_diff")
+theme_override_font_sizes/font_size = 14
+text = "ОБЫЧНО"
+
+[node name="D2" type="Button" parent="UI/Left/VBox/DiffRow"]
+custom_minimum_size = Vector2(0, 40)
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("BG_diff")
+theme_override_font_sizes/font_size = 14
+text = "СТРАШНО"
+
+[node name="D3" type="Button" parent="UI/Left/VBox/DiffRow"]
+custom_minimum_size = Vector2(0, 40)
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("BG_diff")
+theme_override_font_sizes/font_size = 14
+text = "КОШМАР"
+
+[node name="DiffInfo" type="Label" parent="UI/Left/VBox"]
+custom_minimum_size = Vector2(488, 60)
+theme_override_colors/font_color = Color(0.78, 0.76, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+text = "Как задумано."
+autowrap_mode = 3
+
+[node name="Sep2" type="HSeparator" parent="UI/Left/VBox"]
+
+[node name="OptionsTitle" type="Label" parent="UI/Left/VBox"]
+theme_override_colors/font_color = Color(0.85, 0.82, 0.72, 1)
+theme_override_font_sizes/font_size = 17
+text = "ЕЩЁ В ИГРЕ"
+
+[node name="MonsterCheck" type="CheckButton" parent="UI/Left/VBox"]
+theme_override_font_sizes/font_size = 16
+text = "ОНО появляется в доме"
+button_pressed = true
+
+[node name="HintsCheck" type="CheckButton" parent="UI/Left/VBox"]
+theme_override_font_sizes/font_size = 16
+text = "Подсказки в загадках"
+button_pressed = true
+
+[node name="VolTitle" type="Label" parent="UI/Left/VBox"]
+theme_override_colors/font_color = Color(0.85, 0.82, 0.72, 1)
+theme_override_font_sizes/font_size = 16
+text = "ГРОМКОСТЬ"
+
+[node name="MasterRow" type="HBoxContainer" parent="UI/Left/VBox"]
+theme_override_constants/separation = 10
+
+[node name="Name" type="Label" parent="UI/Left/VBox/MasterRow"]
+custom_minimum_size = Vector2(96, 0)
+theme_override_colors/font_color = Color(0.78, 0.76, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+text = "общая"
+
+[node name="MasterSlider" type="HSlider" parent="UI/Left/VBox/MasterRow"]
+custom_minimum_size = Vector2(0, 22)
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicRow" type="HBoxContainer" parent="UI/Left/VBox"]
+theme_override_constants/separation = 10
+
+[node name="Name" type="Label" parent="UI/Left/VBox/MusicRow"]
+custom_minimum_size = Vector2(96, 0)
+theme_override_colors/font_color = Color(0.78, 0.76, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+text = "гул"
+
+[node name="MusicSlider" type="HSlider" parent="UI/Left/VBox/MusicRow"]
+custom_minimum_size = Vector2(0, 22)
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="SfxRow" type="HBoxContainer" parent="UI/Left/VBox"]
+theme_override_constants/separation = 10
+
+[node name="Name" type="Label" parent="UI/Left/VBox/SfxRow"]
+custom_minimum_size = Vector2(96, 0)
+theme_override_colors/font_color = Color(0.78, 0.76, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+text = "звуки"
+
+[node name="SfxSlider" type="HSlider" parent="UI/Left/VBox/SfxRow"]
+custom_minimum_size = Vector2(0, 22)
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Spacer" type="Control" parent="UI/Left/VBox"]
+custom_minimum_size = Vector2(0, 8)
+size_flags_vertical = 3
+
+[node name="StartButton" type="Button" parent="UI/Left/VBox"]
+custom_minimum_size = Vector2(0, 56)
+theme_override_font_sizes/font_size = 24
+text = "НАЧАТЬ ИГРУ"
+
+[node name="ContinueButton" type="Button" parent="UI/Left/VBox"]
+custom_minimum_size = Vector2(0, 48)
+theme_override_font_sizes/font_size = 20
+text = "ПРОДОЛЖИТЬ"
+
+[node name="QuitButton" type="Button" parent="UI/Left/VBox"]
+custom_minimum_size = Vector2(0, 42)
+theme_override_font_sizes/font_size = 17
+text = "ВЫХОД"
+
+[node name="Stage" type="Control" parent="UI"]
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = -228.0
+offset_right = -60.0
+offset_bottom = 232.0
+
+[node name="Backlight" type="ColorRect" parent="UI/Stage"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.42, 0.42, 0.45, 1)
+
+[node name="Figure" type="TextureRect" parent="UI/Stage"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -212.0
+offset_right = 150.0
+offset_bottom = 212.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3_fig")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Frame" type="Panel" parent="UI/Stage"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_stage")
+
+[node name="Caption" type="Label" parent="UI/Stage"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = 16.0
+offset_right = 250.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.66, 0.64, 0.58, 1)
+theme_override_font_sizes/font_size = 15
+text = "Дом как будто ждёт"
+horizontal_alignment = 1

@@ -1,0 +1,91 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_music_parlor_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_figure.png" id="2_fig"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="3_room"]
+[ext_resource type="Script" path="res://scripts/lighting.gd" id="4_light"]
+[ext_resource type="Script" path="res://scripts/hotspot.gd" id="5_hot"]
+[ext_resource type="Script" path="res://scripts/room_gate.gd" id="6_gate"]
+[ext_resource type="Script" path="res://scripts/shadow_figure.gd" id="7_fig"]
+[ext_resource type="Script" path="res://scripts/piano_puzzle.gd" id="8_piano"]
+[ext_resource type="Script" path="res://scripts/chess_puzzle.gd" id="9_chess"]
+[ext_resource type="Script" path="res://scripts/hide_spot.gd" id="10_hide"]
+
+[sub_resource type="RectangleShape2D" id="Shape_door"]
+size = Vector2(190, 560)
+
+[sub_resource type="RectangleShape2D" id="Shape_piano"]
+size = Vector2(390, 380)
+
+[sub_resource type="RectangleShape2D" id="Shape_chess"]
+size = Vector2(180, 250)
+
+[sub_resource type="RectangleShape2D" id="Shape_window"]
+size = Vector2(240, 520)
+
+[sub_resource type="RectangleShape2D" id="Shape_hide"]
+size = Vector2(320, 110)
+
+[node name="MusicParlor" type="Node2D"]
+script = ExtResource("3_room")
+intro_message = "Музыкальная гостиная Лизы и Архипа Вороновых. Чёрное пианино с открытой клавиатурой, шахматный столик и высокое окно, за которым собирается гроза."
+vignette_strength = 0.88
+vignette_inner = 0.3
+vignette_outer = 0.78
+
+[node name="Dark" type="CanvasModulate" parent="."]
+script = ExtResource("4_light")
+base = 0.88
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="ShadowFigure" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(640, 360)
+texture = ExtResource("2_fig")
+script = ExtResource("7_fig")
+
+[node name="Door" type="Area2D" parent="."]
+position = Vector2(95, 395)
+script = ExtResource("6_gate")
+display_name = "Дверь в холл 2-го этажа"
+target_scene = "res://scenes/rooms/upper_landing.tscn"
+open_text = "Вы вышли из музыкальной гостиной обратно в холл второго этажа."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+shape = SubResource("Shape_door")
+
+[node name="Piano" type="Area2D" parent="."]
+position = Vector2(415, 510)
+script = ExtResource("8_piano")
+display_name = "Старое пианино"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Piano"]
+shape = SubResource("Shape_piano")
+
+[node name="Chessboard" type="Area2D" parent="."]
+position = Vector2(760, 580)
+script = ExtResource("9_chess")
+display_name = "Шахматный столик"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chessboard"]
+shape = SubResource("Shape_chess")
+
+[node name="Window" type="Area2D" parent="."]
+position = Vector2(1100, 280)
+script = ExtResource("5_hot")
+display_name = "Высокое окно"
+look_text = "За решёткой окна чернеет ночное небо. Когда бьёт молния, по ту сторону стекла мелькает тонкий силуэт Лизы."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Window"]
+shape = SubResource("Shape_window")
+
+[node name="HideSpot" type="Area2D" parent="."]
+position = Vector2(415, 675)
+script = ExtResource("10_hide")
+display_name = "Под пианино"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot"]
+shape = SubResource("Shape_hide")

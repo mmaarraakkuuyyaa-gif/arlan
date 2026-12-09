@@ -1,0 +1,175 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_pantry_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_figure.png" id="2_fig"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="3_room"]
+[ext_resource type="Script" path="res://scripts/lighting.gd" id="4_light"]
+[ext_resource type="Script" path="res://scripts/hotspot.gd" id="5_hot"]
+[ext_resource type="Script" path="res://scripts/room_gate.gd" id="6_gate"]
+[ext_resource type="Script" path="res://scripts/shadow_figure.gd" id="7_fig"]
+[ext_resource type="Script" path="res://scripts/code_lock.gd" id="8_lock"]
+[ext_resource type="Script" path="res://scripts/hide_spot.gd" id="9_hide"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_rope.png" id="ext_rope"]
+
+[sub_resource type="RectangleShape2D" id="Shape_door"]
+size = Vector2(230, 620)
+
+[sub_resource type="RectangleShape2D" id="Shape_cab"]
+size = Vector2(280, 240)
+
+[sub_resource type="RectangleShape2D" id="Shape_jar"]
+size = Vector2(160, 100)
+
+[sub_resource type="RectangleShape2D" id="Shape_sacks"]
+size = Vector2(240, 230)
+
+[sub_resource type="RectangleShape2D" id="Shape_crate"]
+size = Vector2(190, 120)
+
+[sub_resource type="RectangleShape2D" id="Shape_pot"]
+size = Vector2(130, 110)
+
+[sub_resource type="RectangleShape2D" id="Shape_bulb"]
+size = Vector2(90, 60)
+
+[sub_resource type="RectangleShape2D" id="Shape_hide"]
+size = Vector2(130, 80)
+
+
+
+[sub_resource type="RectangleShape2D" id="Shape_note"]
+size = Vector2(160, 120)
+
+
+[sub_resource type="RectangleShape2D" id="Shape_rope"]
+size = Vector2(120, 120)
+
+[node name="Pantry" type="Node2D"]
+script = ExtResource("3_room")
+intro_message = "Кладовая. Полки ломятся от банок, воздух густой и кислый. Здесь давно никого не было."
+vignette_strength = 0.8
+
+[node name="Dark" type="CanvasModulate" parent="."]
+script = ExtResource("4_light")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="ShadowFigure" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(640, 360)
+texture = ExtResource("2_fig")
+script = ExtResource("7_fig")
+
+[node name="Door" type="Area2D" parent="."]
+position = Vector2(140, 340)
+script = ExtResource("6_gate")
+display_name = "Дверь в коридор"
+target_scene = "res://scenes/rooms/corridor.tscn"
+open_text = "Вы вернулись из кладовой в коридор."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+shape = SubResource("Shape_door")
+
+[node name="Cabinet" type="Area2D" parent="."]
+position = Vector2(1065, 193)
+script = ExtResource("8_lock")
+display_name = "Шкафчик с ящичками"
+title = "Замок на шкафчике"
+code = "694"
+hint = "в ящичке лежит ключ шифра, а на банке — слово. Переведите буквы в цифры по ключу."
+puzzle_id = "pantry_cipher"
+success_flag = "pantry_open"
+success_item = "kerosene"
+success_text = "Ящичек щёлкнул. Внутри стояла канистра керосина — вы забрали её."
+opened_text = "Ящичек пуст. Только запах керосина."
+journal_id = "cipher_key"
+journal_title = "Ключ шифра"
+journal_text = "«Ключ хозяина: А=4, Б=2, В=7, Г=1, Д=9, Е=6, Ж=3, З=8, И=5, К=0»"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cabinet"]
+shape = SubResource("Shape_cab")
+
+[node name="JarEda" type="Area2D" parent="."]
+position = Vector2(630, 330)
+script = ExtResource("5_hot")
+display_name = "Банка с наклейкой"
+look_text = "Среди одинаковых банок одна с наклейкой. На ней одно слово: «ЕДА»."
+journal_id = "jar_word"
+journal_title = "Наклейка на банке"
+journal_text = "На банке написано: «ЕДА» — и всё."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="JarEda"]
+shape = SubResource("Shape_jar")
+
+[node name="Sacks" type="Area2D" parent="."]
+position = Vector2(795, 585)
+script = ExtResource("5_hot")
+display_name = "Мешки"
+look_text = "Два мешка, набитых чем-то сыпучим. Один перевязан верёвкой, второй распорот."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sacks"]
+shape = SubResource("Shape_sacks")
+
+[node name="Crate" type="Area2D" parent="."]
+position = Vector2(470, 620)
+script = ExtResource("5_hot")
+display_name = "Ящик"
+look_text = "Пустой дощатый ящик. На дне — слой белой пыли."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crate"]
+shape = SubResource("Shape_crate")
+
+[node name="Pot" type="Area2D" parent="."]
+position = Vector2(1180, 630)
+script = ExtResource("5_hot")
+display_name = "Кастрюля"
+look_text = "Огромная кастрюля. Стенки изнутри покрыты тёмным налётом."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pot"]
+shape = SubResource("Shape_pot")
+
+[node name="Bulb" type="Area2D" parent="."]
+position = Vector2(630, 34)
+script = ExtResource("5_hot")
+display_name = "Лампочка"
+look_text = "Голая лампочка на проводе. Она горит вполнакала и гудит."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bulb"]
+shape = SubResource("Shape_bulb")
+
+[node name="HideSpot" type="Area2D" parent="."]
+position = Vector2(620, 670)
+script = ExtResource("9_hide")
+display_name = "Под стеллажом"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot"]
+shape = SubResource("Shape_hide")
+
+[node name="CipherNote" type="Area2D" parent="."]
+position = Vector2(890, 420)
+script = ExtResource("5_hot")
+display_name = "Клочок бумаги"
+look_text = "Клочок бумаги, приклеенный к стене: «Ключ хозяина: А=4, Б=2, В=7, Г=1, Д=9, Е=6, Ж=3, З=8, И=5, К=0»"
+journal_id = "cipher_key"
+journal_title = "Ключ шифра"
+journal_text = "«Ключ хозяина: А=4, Б=2, В=7, Г=1, Д=9, Е=6, Ж=3, З=8, И=5, К=0»"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CipherNote"]
+shape = SubResource("Shape_note")
+
+[node name="Rope" type="Area2D" parent="."]
+position = Vector2(1150, 300)
+script = ExtResource("5_hot")
+display_name = "Бухта верёвки"
+look_text = "На гвозде висит туго свёрнутая бухта верёвки."
+gives_item = "rope"
+
+[node name="Sprite2D" type="Sprite2D" parent="Rope"]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("ext_rope")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rope"]
+shape = SubResource("Shape_rope")

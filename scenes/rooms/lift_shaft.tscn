@@ -1,0 +1,94 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/mono_lift_shaft_bg.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/mono_figure.png" id="2_fig"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="3_room"]
+[ext_resource type="Script" path="res://scripts/lighting.gd" id="4_light"]
+[ext_resource type="Script" path="res://scripts/hotspot.gd" id="5_hot"]
+[ext_resource type="Script" path="res://scripts/room_gate.gd" id="6_gate"]
+[ext_resource type="Script" path="res://scripts/shadow_figure.gd" id="7_fig"]
+[ext_resource type="Script" path="res://scripts/lift_puzzle.gd" id="8_lift"]
+[ext_resource type="Script" path="res://scripts/hide_spot.gd" id="9_hide"]
+
+[sub_resource type="RectangleShape2D" id="Shape_door"]
+size = Vector2(160, 390)
+
+[sub_resource type="RectangleShape2D" id="Shape_controls"]
+size = Vector2(280, 260)
+
+[sub_resource type="RectangleShape2D" id="Shape_upper"]
+size = Vector2(480, 290)
+
+[sub_resource type="RectangleShape2D" id="Shape_rails"]
+size = Vector2(140, 420)
+
+[sub_resource type="RectangleShape2D" id="Shape_hide"]
+size = Vector2(360, 110)
+
+[node name="LiftShaft" type="Node2D"]
+script = ExtResource("3_room")
+intro_message = "Шахта старого лифта. Вверх уходят чугунные направляющие ко Второму этажу. Чтобы поднять клеть, нужно уравновесить три противовеса справа."
+vignette_strength = 0.92
+vignette_inner = 0.28
+vignette_outer = 0.76
+
+[node name="Dark" type="CanvasModulate" parent="."]
+script = ExtResource("4_light")
+base = 0.85
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_bg")
+
+[node name="ShadowFigure" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(640, 360)
+texture = ExtResource("2_fig")
+script = ExtResource("7_fig")
+
+[node name="Door" type="Area2D" parent="."]
+position = Vector2(115, 520)
+script = ExtResource("6_gate")
+display_name = "Дверь в прихожую"
+target_scene = "res://scenes/rooms/vestibule.tscn"
+open_text = "Вы вернулись из шахты лифта в прихожую."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+shape = SubResource("Shape_door")
+
+[node name="LiftControls" type="Area2D" parent="."]
+position = Vector2(1060, 520)
+script = ExtResource("8_lift")
+display_name = "Противовесы и рычаг лифта"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LiftControls"]
+shape = SubResource("Shape_controls")
+
+[node name="UpperDoor" type="Area2D" parent="."]
+position = Vector2(560, 420)
+script = ExtResource("6_gate")
+display_name = "Подъём на Второй этаж"
+target_scene = "res://scenes/rooms/upper_landing.tscn"
+required_flag = "lift_repaired"
+locked_text = "Клеть лифта застряла между этажами. Сначала сбалансируйте противовесы справа (I -> II -> III -> ПУСК)."
+open_text = "Вы поднялись в клети лифта и вышли в холл второго этажа."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperDoor"]
+shape = SubResource("Shape_upper")
+
+[node name="GuideRails" type="Area2D" parent="."]
+position = Vector2(280, 260)
+script = ExtResource("5_hot")
+display_name = "Направляющие шахты"
+look_text = "Чугунные рельсы смазаны густым маслом. На клейме отлито: «Мастерская Архипа Воронова, 1889»."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GuideRails"]
+shape = SubResource("Shape_rails")
+
+[node name="HideSpot" type="Area2D" parent="."]
+position = Vector2(560, 650)
+script = ExtResource("9_hide")
+display_name = "Под платформой лифта"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpot"]
+shape = SubResource("Shape_hide")
